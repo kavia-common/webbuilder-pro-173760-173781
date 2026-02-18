@@ -1,10 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #000000;
-  --color-secondary: #FFFFFF;
-  --color-accent: #3B82F6;
-  --color-background: #FFFFFF;
+  /* Retro theme tokens */
+  --retro-bg: #f9fafb;
+  --retro-surface: #ffffff;
+  --retro-ink: #111827;
+  --retro-muted: #475569;
+
+  --retro-primary: #3b82f6;
+  --retro-accent: #06b6d4;
+  --retro-danger: #ef4444;
+
+  --retro-border: #111827;
+  --retro-shadow: 4px 4px 0 rgba(17, 24, 39, 1);
+
+  --retro-radius: 10px;
+  --retro-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 * {
@@ -17,10 +28,205 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: var(--color-background);
-  color: var(--color-primary);
+  background-color: var(--retro-bg);
+  color: var(--retro-ink);
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--retro-font);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.retro-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(6,182,212,0.10));
+  border-bottom: 2px solid var(--retro-border);
+}
+
+.retro-topbar__brand {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.retro-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--retro-surface);
+  border: 2px solid var(--retro-border);
+  border-radius: 999px;
+  box-shadow: var(--retro-shadow);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.retro-topbar__subtitle {
+  color: var(--retro-muted);
+  font-size: 12px;
+}
+
+.retro-topbar__nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.retro-frame {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+  padding: 18px;
+}
+
+@media (max-width: 920px) {
+  .retro-frame {
+    grid-template-columns: 1fr;
+  }
+}
+
+.retro-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.retro-main {
+  min-height: calc(100vh - 160px);
+}
+
+.retro-card {
+  background: var(--retro-surface);
+  border: 2px solid var(--retro-border);
+  border-radius: var(--retro-radius);
+  box-shadow: var(--retro-shadow);
+  padding: 14px;
+}
+
+.retro-h1 {
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.retro-h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.retro-p {
+  color: var(--retro-muted);
+  line-height: 1.5;
+}
+
+.retro-link {
+  display: inline-flex;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+.retro-link:hover,
+.retro-link:focus-visible {
+  border-color: var(--retro-border);
+  background: rgba(59, 130, 246, 0.10);
+  outline: none;
+}
+
+.retro-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.retro-grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 920px) {
+  .retro-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .retro-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.retro-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--retro-border);
+  background: var(--retro-surface);
+  box-shadow: var(--retro-shadow);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(17, 24, 39, 1);
+}
+
+.retro-btn--primary {
+  background: rgba(59, 130, 246, 0.20);
+}
+
+.retro-btn--danger {
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.retro-input,
+.retro-select,
+.retro-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--retro-border);
+  border-radius: var(--retro-radius);
+  background: var(--retro-surface);
+  box-shadow: 2px 2px 0 rgba(17, 24, 39, 1);
+  font-family: var(--retro-font);
+}
+
+.retro-field {
+  display: grid;
+  gap: 6px;
+}
+
+.retro-label {
+  font-size: 12px;
+  color: var(--retro-muted);
+}
+
+.retro-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 2px solid var(--retro-border);
+  color: var(--retro-muted);
+}
+
+.retro-footer__hint {
+  white-space: nowrap;
 }
