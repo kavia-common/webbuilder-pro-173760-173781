@@ -230,3 +230,28 @@ a {
 .retro-footer__hint {
   white-space: nowrap;
 }
+
+/* Utility classes (keep minimal; avoids inline styles in screens) */
+.retro-mt-10 {
+  margin-top: 10px;
+}
+
+.retro-mt-14 {
+  margin-top: 14px;
+}
+
+.retro-form {
+  display: grid;
+  gap: 12px;
+}
+
+.retro-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.retro-text-danger {
+  color: var(--retro-danger);
+}

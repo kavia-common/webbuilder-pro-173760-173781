@@ -30,6 +30,9 @@ export default function RetroLayout(props: RetroLayoutProps) {
                     <Link className="retro-link" href="/admin">
                         Admin
                     </Link>
+                    <Link className="retro-link" href="/login">
+                        Login
+                    </Link>
                 </nav>
             </header>
 
